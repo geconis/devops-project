@@ -35,3 +35,10 @@ jobs:
           tags: |
             ${{ secrets.DOCKER_USERNAME }}/devops-project:latest
             ${{ secrets.DOCKER_USERNAME }}/devops-project:${{ github.sha }}
+      
+      - name: Trigger Render deployment
+        env:
+          RENDER_DEPLOY_HOOK: ${{ secrets.RENDER_DEPLOY_HOOK }}
+        run: |
+          curl --fail --silent --show-error \
+            --request POST "$RENDER_DEPLOY_HOOK"
