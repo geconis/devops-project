@@ -1,0 +1,12 @@
+.git
+.github
+infra
+node_modules
+npm-debug.log*
+.env
+.env.*
+*.pem
+*.key
+*.tfstate
+*.tfstate.*
+.terraform
